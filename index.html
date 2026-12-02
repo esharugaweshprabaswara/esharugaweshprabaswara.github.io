@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esharu Gawesh | TechBro Lanka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --card-bg: #121927;
+      --accent: #00f2fe;
+      --accent-secondary: #4facfe;
+      --whatsapp: #25D366;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 14, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      padding: 1rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 8% 3rem;
+      background: radial-gradient(circle at top center, rgba(0, 242, 254, 0.14), transparent 60%);
+    }
+
+    .badge {
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      padding: 0.4rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: 3.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .channel-tag {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      color: #05080f;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 242, 254, 0.35);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #05080f;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      padding: 5rem 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-size: 0.95rem;
+    }
+
+    /* About Me Section */
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .info-pill {
+      background: rgba(10, 14, 23, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+
+    .info-pill span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-pill strong {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 242, 254, 0.12);
+    }
+
+    .video-thumb-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .video-thumb-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .video-card:hover .video-thumb-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .play-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(10, 14, 23, 0.85);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .video-info {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .video-info h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .video-info p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .watch-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .watch-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(79, 172, 254, 0.05));
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .contact-box h2 {
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--whatsapp);
+      color: #05080f;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.3rem; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ESHARU GAWESH</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#topics">Tech Topics</a>
+      <a href="#videos">Latest Videos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="badge">TECH YOUTUBE CREATOR</div>
+    <h1>Hi, I'm <span>Esharu Gawesh</span></h1>
+    <div class="channel-tag">@techbrolanka • TechBro Lanka</div>
+    <p>
+      Welcome to the official website of <strong>TechBro Lanka</strong>! Discover practical tech tutorials, 
+      PC builds, Windows & Android tips, and helpful digital guides created for tech lovers.
+    </p>
+    <div class="btn-group">
+      <a href="https://youtube.com/@techbrolanka?si=QTkvdvKWZfOrPrTD" target="_blank" class="btn-primary">Subscribe on YouTube</a>
+      <a href="#about" class="btn-secondary">About Me</a>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">A quick look into who I am and what I share</p>
+    <div class="about-card">
+      <p>
+        Hi! I'm <strong>Esharu Gawesh</strong>, a student at <strong>Senanayake Central College, Madampe</strong> (Grade 10) 
+        and the creator behind <strong>TechBro Lanka</strong>. Alongside my school studies, I enjoy experimenting with 
+        PC hardware, operating systems, mobile tools, and sharing simple, helpful tech guides on YouTube.
+      </p>
+      <div class="about-info-grid">
+        <div class="info-pill">
+          <span>NAME</span>
+          <strong>Esharu Gawesh</strong>
+        </div>
+        <div class="info-pill">
+          <span>SCHOOL</span>
+          <strong>Senanayake Central College, Madampe</strong>
+        </div>
+        <div class="info-pill">
+          <span>GRADE</span>
+          <strong>Grade 10</strong>
+        </div>
+        <div class="info-pill">
+          <span>YOUTUBE CHANNEL</span>
+          <strong>TechBro Lanka (@techbrolanka)</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <h2 class="section-title">What I Create</h2>
+    <p class="section-subtitle">Tech tutorials, PC guides, and smart tips on TechBro Lanka</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>PC Builds & Hardware</h3>
+        <p>Budget PC setups, graphics card guides, performance tweaks, and hardware tips.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Windows & Software</h3>
+        <p>Windows installation, optimization tricks, and useful software guides made simple.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Android & Mobile Tech</h3>
+        <p>Android emulation, screen mirroring, mobile apps, and everyday tech solutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto-Updating Latest Videos Section -->
+  <section id="videos">
+    <h2 class="section-title">Latest Videos</h2>
+    <p class="section-subtitle">Automatically updated from TechBro Lanka on YouTube</p>
+    <div class="grid" id="video-grid">
+
+      <div class="video-card">
+        <a href="https://youtu.be/f-n0TeVvF_A" target="_blank" class="video-thumb-wrapper">
+          <img src="https://img.youtube.com/vi/f-n0TeVvF_A/hqdefault.jpg" alt="TechBro Lanka Video 1">
+          <span class="play-badge">▶ Watch</span>
+        </a>
+        <div class="video-info">
+          <div>
+            <h4>Latest Tech Video #1</h4>
+            <p>Watch this tutorial and tech guide directly on the TechBro Lanka YouTube channel.</p>
+          </div>
+          <a href="https://youtu.be/f-n0TeVvF_A" target="_blank" class="watch-link">Watch on YouTube →</a>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <a href="https://youtu.be/HlfToIHAvhs" target="_blank" class="video-thumb-wrapper">
+          <img src="https://img.youtube.com/vi/HlfToIHAvhs/hqdefault.jpg" alt="TechBro Lanka Video 2">
+          <span class="play-badge">▶ Watch</span>
+        </a>
+        <div class="video-info">
+          <div>
+            <h4>Latest Tech Video #2</h4>
+            <p>Explore step-by-step instructions and useful tech tricks from TechBro Lanka.</p>
+          </div>
+          <a href="https://youtu.be/HlfToIHAvhs" target="_blank" class="watch-link">Watch on YouTube →</a>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <a href="https://youtu.be/fUZL7ije--Y" target="_blank" class="video-thumb-wrapper">
+          <img src="https://img.youtube.com/vi/fUZL7ije--Y/hqdefault.jpg" alt="TechBro Lanka Video 3">
+          <span class="play-badge">▶ Watch</span>
+        </a>
+        <div class="video-info">
+          <div>
+            <h4>Latest Tech Video #3</h4>
+            <p>Check out this recent upload and subscribe for more tech videos.</p>
+          </div>
+          <a href="https://youtu.be/fUZL7ije--Y" target="_blank" class="watch-link">Watch on YouTube →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section with WhatsApp -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Connect With Esharu Gawesh</h2>
+      <p>Have a tech question or want to get in touch? Message me on WhatsApp or subscribe to <strong>TechBro Lanka</strong>!</p>
+      <div class="btn-group">
+        <!-- 94762578082>
+        <a href="https://wa.me/947XXXXXXXX?text=Hi%20Esharu%2C%20I%20visited%20your%20TechBro%20Lanka%20website!" target="_blank" class="btn-whatsapp">💬 Chat on WhatsApp</a>
+        <a href="https://youtube.com/@techbrolanka?si=QTkvdvKWZfOrPrTD" target="_blank" class="btn-primary">Visit YouTube Channel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button (94762578082) -->
+  <a href="https://wa.me/947XXXXXXXX?text=Hi%20Esharu%2C%20I%20visited%20your%20TechBro%20Lanka%20website!" target="_blank" class="whatsapp-float">
+    💬 WhatsApp
+  </a>
+
+  <footer>
+    <p>© 2026 Esharu Gawesh • TechBro Lanka. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Auto-Fetch Latest 3 YouTube Videos Script -->
+  <script>
+    const CHANNEL_ID = "";
+
+    async function loadLatestVideos() {
+      if (!CHANNEL_ID || CHANNEL_ID === "UCZ29PE-vJ0GO9i6PGjCpvxg") return;
+
+      const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`);
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+
+      try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+
+        if (data.status === "ok" && data.items && data.items.length > 0) {
+          const latestThree = data.items.slice(0, 3);
+          const grid = document.getElementById("video-grid");
+          grid.innerHTML = "";
+
+          latestThree.forEach(video => {
+            const videoId = video.guid.split(":")[2] || new URL(video.link).searchParams.get("v");
+            const thumb = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+            const pubDate = new Date(video.pubDate).toLocaleDateString("en-US", {
+              year: "numeric", month: "short", day: "numeric"
+            });
+
+            grid.innerHTML += `
+              <div class="video-card">
+                <a href="${video.link}" target="_blank" class="video-thumb-wrapper">
+                  <img src="${thumb}" alt="${video.title}">
+                  <span class="play-badge">▶ Watch</span>
+                </a>
+                <div class="video-info">
+                  <div>
+                    <h4>${video.title}</h4>
+                    <p>Published on ${pubDate} • TechBro Lanka</p>
+                  </div>
+                  <a href="${video.link}" target="_blank" class="watch-link">Watch on YouTube →</a>
+                </div>
+              </div>
+            `;
+          });
+        }
+      } catch (err) {
+        console.log("Using default video cards:", err);
+      }
+    }
+
+    loadLatestVideos();
+  </script>
+
+</body>
+</html>
